@@ -356,6 +356,8 @@ body {
      tiles them, and `levelColumns()` closes the columns on the same line. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 1px;
+  /* `dense` still closes vertical gaps, but each tile carries an explicit
+     `grid-column`, so it can only ever pack within its own column. */
   grid-auto-flow: row dense;
   column-gap: 10px;
 }

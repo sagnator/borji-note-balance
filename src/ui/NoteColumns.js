@@ -31,6 +31,9 @@ export class NoteColumns {
     this.onHover = onHover;
     this.columns = new Map();
     this.order = null;
+    // Fixed column per note for the tiled layout, chosen to stay balanced at
+    // every stop so a tile never has to move between columns.
+    this.split = model.balancedSplit(2);
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this._render();
 
@@ -201,10 +204,15 @@ export class NoteColumns {
       if (tiled) {
         entry.baseSpan = Math.round(CELL_FLOOR + share * CELL_UNIT + CELL_GAP);
         entry.column.style.gridRowEnd = `span ${entry.baseSpan}`;
+        // Pinned, not packed. Left to place tiles itself the grid re-solves as
+        // the heights change and flips one into the other column partway
+        // through a transition — a jump with no meaning behind it.
+        entry.column.style.gridColumn = String((this.split.get(id) ?? 0) + 1);
       } else {
         // Band and metered-rows both size themselves; spans would fight them.
         entry.baseSpan = 0;
         entry.column.style.gridRowEnd = '';
+        entry.column.style.gridColumn = '';
       }
     });
 

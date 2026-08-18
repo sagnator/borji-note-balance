@@ -139,6 +139,15 @@ page into a horizontal scroll.
   The grid uses 1px rows so a tile can span exactly the height it wants, and
   `dense` packing tiles them.
 
+  Each tile carries an explicit `grid-column`, chosen by
+  `FragranceModel.balancedSplit()`. Left to pack them itself the grid re-solves
+  as the values change and flips a tile into the other column partway through a
+  transition, which is a jump with no meaning behind it. The split is picked once
+  and picked to hold at *every* stop rather than just the first — for the sample
+  dataset the columns stay within 8 points of each other across the whole
+  timeline — so a tile never has to move. `dense` still closes vertical gaps, but
+  only within a tile's own column.
+
   `levelColumns()` then closes the columns on the same line. The slack goes in
   as a uniform scale across every tile in the short column, not into its last
   tile: dumping it there inflated one cell by a third and left a 4% note taller

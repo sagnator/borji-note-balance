@@ -57,9 +57,11 @@ controller.subscribe((state) => {
 columns.measureFloor();
 document.fonts?.ready.then(() => columns.measureFloor());
 
-// Device preview, opt-in with `?preview`. Constrains the section to a device
-// width so all three layouts can be checked without resizing the browser.
-if (new URLSearchParams(location.search).has('preview')) {
+// Device preview. Constrains the section to a device width so all three layouts
+// can be checked without resizing the browser. On by default because this build
+// is a review copy; `?preview=off` hides it. The client hand-off build has the
+// module removed entirely rather than merely switched off.
+if (new URLSearchParams(location.search).get('preview') !== 'off') {
   import('./ui/ViewportSwitcher.js').then(({ ViewportSwitcher }) => {
     new ViewportSwitcher(document.getElementById('stage'), {
       onChange: () => {

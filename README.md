@@ -31,8 +31,10 @@ NoteColumns             the rendering of that geometry
 
 ## Live
 
-<https://sagnator.github.io/borji-note-balance/> — add `?preview` for the device
-switcher, `?tune` for the typography panel.
+<https://sagnator.github.io/borji-note-balance/> — the device switcher is on by
+default on this review build (`?preview=off` hides it); add `?tune` for the
+typography panel. The client hand-off build has the switcher module removed
+outright rather than merely switched off.
 
 Deployed by `.github/workflows/deploy.yml` on every push to `main`. Vite's `base`
 switches to the repository sub-path only when `GITHUB_ACTIONS` is set, so local
@@ -97,10 +99,10 @@ the timeline stops, the column floor and the accessible descriptions.
 caption can name whichever part of the composition currently leads ("At 10
 Hours Base Notes Leads"). Ties break toward the later phase.
 
-`image` is optional. A note with no botanical form — a synthetic musk, an
-abstract accord — simply omits it and renders as a soft mark in its family
-colour rather than borrowing a photograph of something it is not. White Musk in
-the sample dataset is exactly this case.
+`image` is optional. A note that omits it renders as a soft mark in its family
+colour rather than borrowing a photograph of something it is not — useful for a
+synthetic or abstract accord. Every note in the sample dataset now carries
+imagery, so that path is unused here but still supported.
 
 The model validates on construction and throws on a malformed dataset: unknown
 family, a missing value row, a row whose length does not match the timeline, or

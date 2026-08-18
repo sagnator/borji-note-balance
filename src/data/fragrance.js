@@ -6,9 +6,8 @@
  *
  * Shape contract (validated in `core/FragranceModel.js`):
  *   families  id -> { label, color }
- *   notes     each references a family; `image` is optional — a note with no
- *             botanical form (a synthetic musk, an accord) simply omits it and
- *             is rendered with an abstract mark instead of a wrong picture
+ *   notes     each references a family; `image` is optional — a note that omits
+ *             it is rendered with an abstract mark rather than a wrong picture
  *   timeline  `steps` are the labelled stops; `values[noteId]` is a parallel
  *             array of percentages, one per step. Rows need not sum to 100 —
  *             the model normalises them.
@@ -45,9 +44,7 @@ export const fragrance = {
     { id: 'jasmine',     name: 'Jasmine',     phase: 'heart', family: 'floral',  image: '/notes/jasmine.png' },
     { id: 'orris',       name: 'Orris',       phase: 'heart', family: 'powdery', image: '/notes/orris.png' },
     { id: 'sandalwood',  name: 'Sandalwood',  phase: 'base',  family: 'woody',   image: '/notes/sandalwood.png' },
-    // White musk is synthetic — there is no plant to photograph, so it carries
-    // no image and the column renders an abstract mark in its place.
-    { id: 'white-musk',  name: 'White Musk',  phase: 'base',  family: 'musk' }
+    { id: 'white-musk',  name: 'White Musk',  phase: 'base',  family: 'musk',   image: '/notes/white-musk.png' }
   ],
 
   timeline: {

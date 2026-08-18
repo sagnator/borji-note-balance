@@ -72,13 +72,22 @@ its own name. That floor is *measured* from the longest rendered note name
 rather than hard-coded, so a fragrance with longer ingredient names still reads
 instead of ellipsing.
 
-The order is **fixed** — the dataset's own order, which runs from the most
-volatile note to the longest-lasting. Only the widths and percentages change as
-you move through the hours. Re-sorting by share at every stop was tried and
-removed: it showed the same numbers but made them harder to follow, because no
-note stayed where you last saw it. Holding the order still also gives the
-section its clearest reading — the weight of the composition visibly travels
-from the left of the row to the right as the hours pass.
+Order depends on the layout, because the two read differently.
+
+The **band** keeps the dataset's own order, most volatile to longest lasting. It
+is a row, not a list: holding it still lets the eye follow one note across the
+hours, and gives the section its clearest reading — the weight of the
+composition visibly travels from the left of the row to the right.
+
+The **stacked** layouts rank it, strongest note first. A column is a list, and a
+list is more useful ranked. Re-sorting happens on settle rather than per frame,
+so a note overtaking another mid-transition does not swap rows repeatedly on the
+way through.
+
+Only the single column animates the change, sliding each row from where it was
+to where it now is. Bento tiles move in two dimensions at once and re-pack
+around each other, which reads as churn rather than motion, so they simply take
+their new places.
 
 ### Surviving a suspended clock
 

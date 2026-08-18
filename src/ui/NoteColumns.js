@@ -30,6 +30,8 @@ export class NoteColumns {
     this.model = model;
     this.onHover = onHover;
     this.columns = new Map();
+    this.order = null;
+    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this._render();
 
     // Width alone decides band vs stacked, and the element is the same width in
@@ -117,6 +119,8 @@ export class NoteColumns {
     // Row spans only exist in the tiled layout, so a change of mode rewrites them.
     if (this.el.className !== before && this._lastState) {
       this.setState(this._lastState, this._lastProportions);
+      // Band and stacked want different orders, so a mode change re-sorts.
+      this.applyOrder(this._lastState);
       this.levelColumns();
     }
   }
@@ -264,6 +268,62 @@ export class NoteColumns {
         used += span;
         entry.column.style.gridRowEnd = `span ${span}`;
       });
+    });
+  }
+
+  /**
+   * Order the notes.
+   *
+   * The band keeps the dataset's own order — most volatile to longest lasting —
+   * so the eye can follow one note across the hours while the weight of the
+   * composition travels left to right. Stacked, there is no such reading: the
+   * column is a list, and a list is more useful ranked, so the strongest note
+   * leads.
+   *
+   * Only the single-column layout animates the change. Tiles in the bento move
+   * in two dimensions at once and re-pack around each other, which reads as
+   * churn rather than motion, so they simply take their new places.
+   */
+  applyOrder(state) {
+    const stacked = this.el.classList.contains('is-stacked');
+    const next = stacked
+      ? state.ranking.map((entry) => entry.note.id)
+      : this.model.notes.map((note) => note.id);
+
+    if (this.order && this.order.join() === next.join()) return;
+
+    const animate =
+      stacked && !this.el.classList.contains('is-bento') && !this.reducedMotion;
+    const before = animate ? this._measure() : null;
+
+    this.order = next;
+    next.forEach((id) => this.el.appendChild(this.columns.get(id).column));
+    if (this._lastState) this.setState(this._lastState, this._lastProportions);
+
+    if (before) this._flip(before);
+  }
+
+  _measure() {
+    const positions = new Map();
+    this.columns.forEach(({ column }, id) => {
+      const rect = column.getBoundingClientRect();
+      positions.set(id, { x: rect.left, y: rect.top });
+    });
+    return positions;
+  }
+
+  /** FLIP: each row slides from where it was to where it now is. */
+  _flip(before) {
+    this.columns.forEach(({ column }, id) => {
+      const from = before.get(id);
+      const rect = column.getBoundingClientRect();
+      const dx = from.x - rect.left;
+      const dy = from.y - rect.top;
+      if (!dx && !dy) return;
+      column.animate(
+        [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+        { duration: 620, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' }
+      );
     });
   }
 

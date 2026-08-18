@@ -39,6 +39,11 @@ const columns = new NoteColumns(notesEl, model, {
 new TimeSelector(document.getElementById('time-selector'), model, controller);
 new Caption(document.getElementById('caption'), model, controller);
 
+// Ranked order is re-applied once the values come to rest, not per frame: a note
+// overtaking another mid-transition would otherwise swap rows repeatedly on the
+// way through.
+controller.onSettle((state) => columns.applyOrder(state));
+
 // `setState` levels the bento on every frame; a resize changes the available
 // width without touching the state, so it needs its own pass.
 new ResizeObserver(() => columns.levelColumns()).observe(notesEl);

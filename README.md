@@ -29,6 +29,17 @@ NoteColumns             the rendering of that geometry
         └── TimeSelector, Ticker
 ```
 
+## Live
+
+<https://sagnator.github.io/borji-note-balance/> — add `?preview` for the device
+switcher, `?tune` for the typography panel.
+
+Deployed by `.github/workflows/deploy.yml` on every push to `main`. Vite's `base`
+switches to the repository sub-path only when `GITHUB_ACTIONS` is set, so local
+development still runs at the root. Note that the note images are root-relative
+strings in the dataset, which Vite cannot rewrite — `NoteColumns` prefixes them
+with `BASE_URL` at render time so they resolve under the sub-path.
+
 ### Where amCharts sits
 
 `am5hierarchy.Partition` is this design's quantitative primitive: it divides one
@@ -43,13 +54,13 @@ sibling is the same width and value lands in the height. The default vertical
 orientation is the one that lays siblings across the extent with width
 proportional to value.
 
-The partition does **not** set the column widths. It computed the same
-proportions the normalised model already holds, but only on an animation frame —
-so where frames are throttled it reported the previous hour's geometry and
-silently froze every column at its old width. For a single-level proportional
-band the partition carries no information the shares do not, so the model sets
-the widths and this layer stays a mirror of the data rather than a dependency
-in front of it.
+The partition **does** set the column widths. Getting there took one fix: its
+layout normally solves on amCharts' next animation frame, so reading it back
+immediately returned the *previous* hour's geometry and silently froze every
+column. `CompositionBands.applyState()` therefore forces a synchronous solve
+after writing the values, and `readProportions()` returns null if the layout has
+no geometry yet, in which case the caller falls back to the model's shares —
+which the partition only ever agrees with.
 
 ### Column widths and order
 

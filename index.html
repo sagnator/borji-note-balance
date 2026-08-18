@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Borji — Note Balance Over Time</title>
+</head>
+<body>
+  <!-- Query container: the section sizes itself against the width it is given
+       rather than the viewport's, which is what lets the preview switcher work
+       (and what it would need to sit in a narrow column of a wider page). -->
+  <div class="stage" id="stage">
+  <section class="balance" aria-labelledby="balance-title">
+    <header class="balance__head">
+      <h1 class="balance__title" id="balance-title" data-bind="title"></h1>
+    </header>
+
+    <div class="balance__controls">
+      <div id="time-selector"></div>
+      <div class="ticker" id="ticker"></div>
+    </div>
+
+    <!-- Widths are solved by the amCharts partition in `charts/CompositionBands.js`
+         and applied to this grid; the columns are the chart's rendering. -->
+    <div class="balance__band">
+      <div class="notes" id="notes" role="list"
+           aria-label="Notes by share of the composition"></div>
+    </div>
+
+    <p class="caption" id="caption" role="status" aria-live="polite"></p>
+
+    <!-- amCharts lays out here. It computes the proportions rather than
+         painting them, so it is kept out of the visual flow. -->
+    <div class="chart-host" id="chart-host" aria-hidden="true"></div>
+  </section>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -77,17 +77,18 @@ Order depends on the layout, because the two read differently.
 The **band** keeps the dataset's own order, most volatile to longest lasting. It
 is a row, not a list: holding it still lets the eye follow one note across the
 hours, and gives the section its clearest reading — the weight of the
-composition visibly travels from the left of the row to the right.
+composition visibly travels from the left of the row to the right as the hours
+pass.
 
-The **stacked** layouts rank it, strongest note first. A column is a list, and a
-list is more useful ranked. Re-sorting happens on settle rather than per frame,
-so a note overtaking another mid-transition does not swap rows repeatedly on the
-way through.
+The **bento** holds that same order, for the same reason — it is an arrangement
+read spatially, and a tile that moves every hour has to be hunted for rather
+than followed.
 
-Only the single column animates the change, sliding each row from where it was
-to where it now is. Bento tiles move in two dimensions at once and re-pack
-around each other, which reads as churn rather than motion, so they simply take
-their new places.
+The **single narrow column** ranks it, strongest note first. That one is a list,
+and a list is more useful ranked. It is therefore the only layout that ever
+reorders, and it animates: each row slides from where it was to where it now is.
+Re-sorting happens on settle rather than per frame, so a note overtaking another
+mid-transition does not swap rows repeatedly on the way through.
 
 ### Surviving a suspended clock
 

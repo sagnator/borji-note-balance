@@ -274,26 +274,25 @@ export class NoteColumns {
   /**
    * Order the notes.
    *
-   * The band keeps the dataset's own order — most volatile to longest lasting —
-   * so the eye can follow one note across the hours while the weight of the
-   * composition travels left to right. Stacked, there is no such reading: the
-   * column is a list, and a list is more useful ranked, so the strongest note
-   * leads.
+   * Only the single narrow column ranks them, strongest first: it is a list,
+   * and a list is more useful ranked. The band and the bento both hold the
+   * dataset's own order — most volatile to longest lasting — because both are
+   * arrangements the eye reads spatially, and holding them still lets one note
+   * be followed across the hours instead of being hunted for after every jump.
    *
-   * Only the single-column layout animates the change. Tiles in the bento move
-   * in two dimensions at once and re-pack around each other, which reads as
-   * churn rather than motion, so they simply take their new places.
+   * The ranked column is therefore also the only one that ever reorders, and it
+   * animates: each row slides from where it was to where it now is.
    */
   applyOrder(state) {
-    const stacked = this.el.classList.contains('is-stacked');
-    const next = stacked
+    const ranked =
+      this.el.classList.contains('is-stacked') && !this.el.classList.contains('is-bento');
+    const next = ranked
       ? state.ranking.map((entry) => entry.note.id)
       : this.model.notes.map((note) => note.id);
 
     if (this.order && this.order.join() === next.join()) return;
 
-    const animate =
-      stacked && !this.el.classList.contains('is-bento') && !this.reducedMotion;
+    const animate = ranked && !this.reducedMotion;
     const before = animate ? this._measure() : null;
 
     this.order = next;

@@ -203,6 +203,13 @@ export class NoteColumns {
         entry.column.style.gridRowEnd = '';
       }
     });
+
+    // Level on every frame, not only once the values settle. Levelling only at
+    // the end meant the tiles sat ragged for the whole transition and then
+    // snapped up to 6px into place on the last frame — a visible jolt at the end
+    // of every hour switch. It costs one layout read per frame, which measures
+    // well under a tenth of a millisecond.
+    if (tiled) this.levelColumns();
   }
 
   /**
@@ -216,8 +223,8 @@ export class NoteColumns {
    * ranking inside each column exact; only the pixels-per-percent differs
    * between columns, and only by the few percent they were out by.
    *
-   * Called on settle rather than per frame: it forces a synchronous layout read,
-   * and mid-transition raggedness is not worth paying for that 60 times a second.
+   * Called from `setState`, so the columns are level on every frame of a
+   * transition rather than snapping into place on the last one.
    */
   levelColumns() {
     if (!this.el.classList.contains('is-bento')) return;

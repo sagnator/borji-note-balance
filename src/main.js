@@ -39,9 +39,8 @@ const columns = new NoteColumns(notesEl, model, {
 new TimeSelector(document.getElementById('time-selector'), model, controller);
 new Caption(document.getElementById('caption'), model, controller);
 
-// Levelling reads layout, so it runs once the values have come to rest rather
-// than on every frame of a transition.
-controller.onSettle(() => columns.levelColumns());
+// `setState` levels the bento on every frame; a resize changes the available
+// width without touching the state, so it needs its own pass.
 new ResizeObserver(() => columns.levelColumns()).observe(notesEl);
 new Ticker(document.getElementById('ticker'), model, controller);
 
